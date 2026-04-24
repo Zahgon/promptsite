@@ -48,9 +48,7 @@ class Version:
         Returns:
             str: The generated version ID
         """
-        timestamp = self.created_at.isoformat()
-        content_with_timestamp = f"{content}{timestamp}"
-        return hashlib.sha256(content_with_timestamp.encode()).hexdigest()[:8]
+        pass
 
     def add_run(
         self,

@@ -166,8 +166,7 @@ class PromptSite:
         Returns:
             List[Prompt]: List of all prompts
         """
-        prompts = self.storage.list_prompts(exclude_versions=exclude_versions)
-        return [Prompt.from_dict(prompt) for prompt in prompts]
+        pass
 
     def get_version(self, prompt_id: str, version_id: str) -> Version:
         """Get a specific version of a prompt.
@@ -183,12 +182,7 @@ class PromptSite:
             PromptNotFoundError: If prompt doesn't exist
             VersionNotFoundError: If version doesn't exist
         """
-        prompt = self.get_prompt(prompt_id)
-        if version_id not in prompt.versions:
-            raise VersionNotFoundError(
-                f"Version {version_id} not found in prompt {prompt_id}"
-            )
-        return prompt.versions[version_id]
+        pass
 
     def list_versions(
         self, prompt_id: str, exclude_runs: bool = False
@@ -217,11 +211,7 @@ class PromptSite:
         Raises:
             PromptNotFoundError: If prompt with given ID doesn't exist
         """
-        if not self.storage.get_prompt(prompt_id):
-            raise PromptNotFoundError(f"Prompt '{prompt_id}' not found.")
-
-        # Remove from storage
-        self.storage.delete_prompt(prompt_id)
+        pass
 
     def add_run(
         self,
@@ -285,10 +275,7 @@ class PromptSite:
             PromptNotFoundError: If prompt doesn't exist
             RunNotFoundError: If run doesn't exist
         """
-        version = self.get_version(prompt_id, version_id)
-        if run_id not in version.runs:
-            raise RunNotFoundError(f"Run {run_id} not found in version {version_id}")
-        return version.runs[run_id]
+        pass
 
     def list_runs(self, prompt_id: str, version_id: str) -> List[Run]:
         """Get all runs for a specific prompt version.
@@ -310,13 +297,7 @@ class PromptSite:
             StorageError: If storage backend doesn't support git operations
             StorageError: If sync operation fails
         """
-        if not hasattr(self.storage, "sync"):
-            raise StorageError("Storage backend doesn't support git synchronization")
-
-        try:
-            self.storage.sync()
-        except Exception as e:
-            raise StorageError(f"Failed to sync with git remote: {str(e)}") from e
+        pass
 
     def get_version_by_content(self, prompt_id: str, content: str) -> Optional[Version]:
         """Get a version by its content.
@@ -329,11 +310,7 @@ class PromptSite:
             Version: The version with matching content
             None: If no version matches the content
         """
-        prompt = self.get_prompt(prompt_id)
-        for version in prompt.versions.values():
-            if version.content == content:
-                return version
-        return None
+        pass
 
     # get last run of a prompt
     def get_last_run(self, prompt_id: str) -> Run:
@@ -345,28 +322,19 @@ class PromptSite:
         Returns:
             Run: The last run of the prompt
         """
-        prompt = self.get_prompt(prompt_id)
-
-        runs = []
-        for version in prompt.versions.values():
-            runs.extend(list(version.runs.values()))
-
-        if runs:
-            return sorted(runs, key=lambda x: x.created_at)[-1]
-
-        return None
+        pass
 
     @property
     def prompts(self) -> Query:
         """Get all prompts as a pandas DataFrame."""
-        return PromptQuery(self)
+        pass
 
     @property
     def versions(self) -> Query:
         """Get all versions as a pandas DataFrame."""
-        return VersionQuery(self)
+        pass
 
     @property
     def runs(self) -> Query:
         """Get all runs as a pandas DataFrame."""
-        return RunQuery(self)
+        pass

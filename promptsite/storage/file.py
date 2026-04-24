@@ -50,8 +50,7 @@ class FileStorage(StorageBackend):
             path (str): Path to the YAML file
             data (Dict): Data to write to the file
         """
-        with open(path, "w") as f:
-            yaml.safe_dump(data, f, sort_keys=False)
+        pass
 
     def _read_yaml(self, path: str) -> Optional[Dict]:
         """Read data from a YAML file.
@@ -62,11 +61,7 @@ class FileStorage(StorageBackend):
         Returns:
             Optional[Dict]: The loaded YAML data or None if file not found
         """
-        try:
-            with open(path, "r") as f:
-                return yaml.safe_load(f)
-        except FileNotFoundError:
-            return None
+        pass
 
     def _path_exists(self, path: str) -> bool:
         """Check if a path exists.
@@ -77,7 +72,7 @@ class FileStorage(StorageBackend):
         Returns:
             bool: True if path exists, False otherwise
         """
-        return os.path.exists(path)
+        pass
 
     def _remove_file(self, path: str) -> None:
         """Remove a file if it exists.
@@ -85,8 +80,7 @@ class FileStorage(StorageBackend):
         Args:
             path (str): Path to the file to remove
         """
-        if os.path.exists(path):
-            os.remove(path)
+        pass
 
     def _remove_directory(self, path: str) -> None:
         """Remove a directory and its contents if it exists.
@@ -240,11 +234,7 @@ class FileStorage(StorageBackend):
         Note:
             Silently succeeds if the prompt doesn't exist
         """
-        path = self._get_prompt_path(prompt_id)
-        if os.path.exists(path):
-            import shutil
-
-            shutil.rmtree(path)
+        pass
 
     def add_version(self, prompt_id: str, version_data: Dict) -> None:
         """Add a new version to an existing prompt.
@@ -372,14 +362,7 @@ class FileStorage(StorageBackend):
         Returns:
             Dictionary containing version data.
         """
-        try:
-            version_path = os.path.join(
-                self._get_version_path(prompt_id, version_id), "version.yaml"
-            )
-            with open(version_path, "r") as f:
-                return yaml.safe_load(f)
-        except FileNotFoundError:
-            return None
+        pass
 
     def list_prompts(self, exclude_versions: bool = False) -> List[Dict]:
         """List all prompts in storage with their complete information.
@@ -387,20 +370,4 @@ class FileStorage(StorageBackend):
         Returns:
             List of prompt dictionaries containing all metadata, versions, and runs
         """
-        try:
-            prompts_dir = os.path.join(self.base_path, "prompts")
-            if not os.path.exists(prompts_dir):
-                return []
-
-            prompts = []
-            for prompt_id in os.listdir(prompts_dir):
-                # Get the prompt data using existing method which already includes versions
-                prompt_data = self.get_prompt(
-                    prompt_id, exclude_versions=exclude_versions
-                )
-                if prompt_data:
-                    prompts.append(prompt_data)
-
-            return prompts
-        except FileNotFoundError:
-            return []
+        pass

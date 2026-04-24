@@ -91,9 +91,7 @@ class ComplexVariable(Variable):
 
     @property
     def schema_instructions(self) -> str:
-        if self.is_output:
-            return self._output_schema_instructions
-        return self._input_schema_instructions
+        pass
 
     def to_json(self, value: Any) -> str:
         """Convert a complex value to its JSON string representation.

@@ -44,7 +44,7 @@ class Run:
 
     def _generate_run_id(self) -> str:
         """Generate a run ID based on the hash of the run_at timestamp."""
-        return f"run_{datetime.now(UTC).strftime('%Y%m%d_%H%M%S')}_{id(self)}"
+        pass
 
     def to_dict(self, columns: Optional[List[str]] = None) -> Dict[str, Any]:
         """

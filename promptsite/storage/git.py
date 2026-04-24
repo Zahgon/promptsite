@@ -46,66 +46,7 @@ class GitStorage(FileStorage):
 
     def _ensure_repo(self) -> None:
         """Ensure git repository exists and is properly configured."""
-        try:
-            repo_path = Path(self.base_path)
-            git_dir = repo_path / ".git"
-
-            # Create directory if it doesn't exist
-            if not repo_path.exists():
-                repo_path.mkdir(parents=True)
-            # If remote is provided and repo doesn't exist yet, try to clone first
-
-            if self.remote and not git_dir.exists():
-                # Save existing files before cloning
-                temp_dir = repo_path.parent / f"{repo_path.name}_temp"
-                if repo_path.exists():
-                    import shutil
-
-                    shutil.copytree(repo_path, temp_dir, dirs_exist_ok=True)
-                    shutil.rmtree(repo_path)
-
-                self.repo = Repo.clone_from(self.remote, repo_path, branch=self.branch)
-
-                # Restore existing files if cloning failed
-                if temp_dir.exists():
-                    shutil.copytree(temp_dir, repo_path, dirs_exist_ok=True)
-                    shutil.rmtree(temp_dir)
-            # Initialize repository if .git doesn't exist
-            if not git_dir.exists():
-                self.repo = Repo.init(repo_path)
-
-                # Configure git user
-                self.repo.config_writer().set_value(
-                    "user", "name", "promptsite"
-                ).release()
-                self.repo.config_writer().set_value(
-                    "user", "email", "promptsite@local"
-                ).release()
-
-                # Create an initial empty commit
-                # Create an empty file to commit
-                readme_path = repo_path / "README.md"
-                readme_path.write_text("# Promptsite Repository\n")
-                self.repo.index.add(["README.md"])
-                self.repo.index.commit("Initial commit")
-
-                # Now we can create the branch
-                if self.branch not in self.repo.heads:
-                    self.repo.create_head(self.branch)
-                self.repo.heads[self.branch].checkout()
-
-                # Setup remote if provided
-                if self.remote:
-                    self.repo.create_remote("origin", self.remote)
-            else:
-                self.repo = Repo(repo_path)
-                # Ensure we're on the correct branch
-                if self.branch not in self.repo.heads:
-                    self.repo.create_head(self.branch)
-                self.repo.heads[self.branch].checkout()
-
-        except GitCommandError as e:
-            raise StorageError(f"Git repository error: {str(e)}") from e
+        pass
 
     def _commit(self, message: str, files: Optional[List[str]] = None) -> None:
         """Create a git commit with the specified message and files.
@@ -206,9 +147,7 @@ class GitStorage(FileStorage):
         Args:
             prompt_id (str): Unique identifier for the prompt
         """
-        path = self._get_prompt_path(prompt_id)
-        super().delete_prompt(prompt_id)
-        self._commit(f"Delete prompt: {prompt_id}", [str(path)])
+        pass
 
     def add_version(self, prompt_id: str, version_data: Dict) -> None:
         """Add a new version to an existing prompt in the Git repository.

@@ -183,10 +183,7 @@ Here is an example of the output:
         Returns:
             pd.DataFrame: The pandas DataFrame of the dataset.
         """
-        if isinstance(self.data, list):
-            return pd.DataFrame(self.data)
-        else:
-            return pd.DataFrame([self.data])
+        pass
 
     def validate(self) -> bool:
         """Validate the dataset.

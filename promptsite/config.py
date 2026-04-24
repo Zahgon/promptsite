@@ -55,15 +55,7 @@ class Config:
 
     def save_config(self, config: Dict[str, Any] = None) -> None:
         """Save current configuration to file with default values."""
-        config = config or {}
-        config.setdefault("storage_backend", "file")
-        config.setdefault("llm_backend", "openai")
-        config.setdefault("llm_config", {})
-
-        with open(self.config_file, "w", encoding="utf-8") as f:
-            yaml.dump(config, f, indent=4)
-
-        self.config = config
+        pass
 
     def get_llm_backend(self) -> LLM:
         """
